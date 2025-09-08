@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Cali - The Salsa Capital of the World</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: #e74c3c;
+        }
+        
+        a:hover {
+            color: #c0392b;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Cabecera */
+        header {
+            background: linear-gradient(to right, #e74c3c, #3498db);
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #f1c40f;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1587597746129-8c6b456a521a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Contenido principal */
+        .main-content {
+            display: flex;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .posts-container {
+            flex: 2;
+            margin-right: 30px;
+            min-width: 300px;
+        }
+        
+        /* Artículos */
+        .post {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            padding: 25px;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+        
+        .post:hover {
+            transform: translateY(-5px);
+        }
+        
+        .post-header {
+            margin-bottom: 15px;
+        }
+        
+        .post-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #f1c40f;
+            padding-bottom: 10px;
+        }
+        
+        .post-meta {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .post-content {
+            margin-bottom: 20px;
+        }
+        
+        .post-content h3 {
+            color: #e74c3c;
+            margin: 15px 0 10px;
+        }
+        
+        .post-content ul {
+            list-style-type: none;
+            margin-left: 20px;
+        }
+        
+        .post-content li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .post-content li:before {
+            content: "•";
+            color: #e74c3c;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .read-more {
+            display: inline-block;
+            background-color: #3498db;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 3px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .read-more:hover {
+            background-color: #2980b9;
+            color: #fff;
+        }
+        
+        /* Barra lateral */
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .sidebar-widget {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .widget-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1c40f;
+        }
+        
+        .categories-list, .recent-posts-list {
+            list-style: none;
+        }
+        
+        .categories-list li, .recent-posts-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        
+        .categories-list li:last-child, .recent-posts-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            margin-right: 20px;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section:last-child {
+            margin-right: 0;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #f1c40f;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .posts-container {
+                margin-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-section {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabecera -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Discover Cali</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Places</a></li>
+                    <li><a href="#">Food</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Cali, Colombia</h1>
+            <p>The salsa capital of the world and a city full of rhythm, flavor, and joy</p>
+        </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <div class="container main-content">
+        <div class="posts-container">
+            <!-- Introducción -->
+            <article class="post">
+                <div class="post-header">
+                    <h2 class="post-title">About Cali</h2>
+                    <div class="post-meta">Published on May 12, 2023 | By: Travel Guide</div>
+                </div>
+                <div class="post-content">
+                    <p>Santiago de Cali, simply known as Cali, is Colombia's third-largest city and the capital of the Valle del Cauca department. Founded in 1536, Cali is known as the "Salsa Capital of the World" thanks to its vibrant music and dance scene.</p>
+                    <p>Nestled in the Cauca Valley with the Farallones de Cali mountains as a backdrop, the city enjoys a tropical climate with warm days and cool evenings. Cali's rich cultural heritage, friendly people, and energetic atmosphere make it a must-visit destination in Colombia.</p>
+                    <p>You should definitely explore the historical center with its colonial architecture, and you have to experience the legendary nightlife that makes Cali famous worldwide.</p>
+                </div>
+            </article>
+
+            <!-- Where to Go -->
+            <article class="post">
+                <div class="post-header">
+                    <h2 class="post-title">Where to Go in Cali</h2>
+                    <div class="post-meta">Published on May 10, 2023 | By: Travel Guide</div>
+                </div>
+                <div class="post-content">
+                    <h3>Must-Visit Places</h3>
+                    <ul>
+                        <li><strong>San Antonio neighborhood</strong> - You should check out this charming colonial area with its colorful houses and artistic vibe.</li>
+                        <li><strong>El Cristo Rey</strong> - You have to visit this iconic 26-meter statue overlooking the city for breathtaking views.</li>
+                        <li><strong>El Gato del Río</strong> - You must see these famous cat sculptures along the Cali River.</li>
+                        <li><strong>El Parque del Perro</strong> - You should hang out in this trendy area known for its restaurants and nightlife.</li>
+                        <li><strong>La Tertulia Museum</strong> - You ought to visit this modern art museum, the oldest in western Colombia.</li>
+                        <li><strong>El Zoológico de Cali</strong> - You must take your family to one of Colombia's best zoos.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- What to Do -->
+            <article class="post">
+                <div class="post-header">
+                    <h2 class="post-title">What to Do in Cali</h2>
+                    <div class="post-meta">Published on May 8, 2023 | By: Travel Guide</div>
+                </div>
+                <div class="post-content">
+                    <h3>Activities and Experiences</h3>
+                    <ul>
+                        <li><strong>Learn to dance salsa</strong> - You have to take at least one salsa lesson while in Cali.</li>
+                        <li><strong>Experience the Feria de Cali</strong> - You must attend this famous festival from December 25-30 if you're visiting during that time.</li>
+                        <li><strong>Explore the food scene</strong> - You should try out the local cuisine at San Antonio's food market.</li>
+                        <li><strong>Go hiking in Farallones</strong> - You ought to explore the natural beauty surrounding the city.</li>
+                        <li><strong>Visit sugar cane plantations</strong> - You should learn about the region's agricultural heritage.</li>
+                        <li><strong>Enjoy the nightlife</span></strong> - You have to go out dancing at least one night in Juanchito or Granada.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- What to Eat -->
+            <article class="post">
+                <div class="post-header">
+                    <h2 class="post-title">What to Eat in Cali</h2>
+                    <div class="post-meta">Published on May 5, 2023 | By: Travel Guide</div>
+                </div>
+                <div class="post-content">
+                    <h3>Local Cuisine</h3>
+                    <ul>
+                        <li><strong>Sancocho de Gallina</strong> - You must try this traditional chicken stew, a Colombian classic.</li>
+                        <li><strong>Cholado</strong> - You have to cool down with this refreshing shaved ice dessert topped with fruits and condensed milk.</li>
+                        <li><strong>Aborrajados</strong> - You should sample these sweet plantain fritters stuffed with cheese.</li>
+                        <li><strong>Empanadas Vallecaucanas</strong> - You ought to taste these regional empanadas with a unique flavor.</li>
+                        <li><strong>Lulada</strong> - You must try this refreshing drink made from lulo fruit.</li>
+                        <li><strong>Manjar Blanco</strong> - You have to satisfy your sweet tooth with this traditional milk-based dessert.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Travel Tips -->
+            <article class="post">
+                <div class="post-header">
+                    <h2 class="post-title">Travel Tips for Cali</h2>
+                    <div class="post-meta">Published on May 3, 2023 | By: Travel Guide</div>
+                </div>
+                <div class="post-content">
+                    <h3>Important Recommendations</h3>
+                    <ul>
+                        <li>You should use reputable transportation services, especially at night.</li>
+                        <li>You ought to learn some basic Spanish phrases to enhance your experience.</li>
+                        <li>You must try to avoid displaying expensive belongings in public.</li>
+                        <li>You should carry a copy of your passport instead of the original document.</li>
+                        <li>You have to stay hydrated and use sunscreen as Cali can get quite hot.</li>
+                        <li>You should exchange money at authorized exchange houses for the best rates.</li>
+                        <li>You must try to sample street food from vendors that appear busy and clean.</li>
+                        <li>You ought to be prepared for sudden rain showers, especially in the afternoon.</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Categories</h3>
+                <ul class="categories-list">
+                    <li><a href="#">Places to Visit (15)</a></li>
+                    <li><a href="#">Local Food (8)</a></li>
+                    <li><a href="#">Cultural Events (12)</a></li>
+                    <li><a href="#">Travel Tips (7)</a></li>
+                    <li><a href="#">Nightlife (5)</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Recent Posts</h3>
+                <ul class="recent-posts-list">
+                    <li><a href="#">About Cali</a></li>
+                    <li><a href="#">Where to Go in Cali</a></li>
+                    <li><a href="#">What to Do in Cali</a></li>
+                    <li><a href="#">What to Eat in Cali</a></li>
+                    <li><a href="#">Travel Tips for Cali</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Subscribe</h3>
+                <p>Get updates about Cali travel guides.</p>
+                <form>
+                    <input type="email" placeholder="Your email" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 3px;">
+                    <button type="submit" style="background-color: #3498db; color: white; border: none; padding: 10px 15px; border-radius: 3px; cursor: pointer; width: 100%;">Subscribe</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Discover Cali</h3>
+                    <p>Your complete guide to exploring Santiago de Cali, Colombia. We provide insights about places to visit, food to try, and cultural experiences.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Places</a></li>
+                        <li><a href="#">Food</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@discovercali.com</p>
+                    <p>Phone: +57 2 123 4567</p>
+                    <div class="socials">
+                        <a href="#">Twitter</a> | 
+                        <a href="#">Facebook</a> | 
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Discover Cali. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para funcionalidades básicas
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Discover Cali blog loaded successfully');
+            
+            // Aquí puedes añadir más funcionalidades según sea necesario
+        });
+    </script>
+</body>
+</html>
